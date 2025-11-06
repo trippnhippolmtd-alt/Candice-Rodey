@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — The Hands That Made Me</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#efe9dd;--terracotta:#8f4b36;--deep-olive:#394734;--text:#2f261f}
+    body{margin:0;font-family:Montserrat,Arial;background:var(--cream);color:var(--text)}
+    .nav{background:var(--terracotta);padding:12px 20px;display:flex;justify-content:center;gap:18px;position:sticky;top:0}
+    .nav a{color:white;text-decoration:none;font-weight:600}
+    .container{max-width:820px;margin:36px auto;padding:0 20px}
+    .card{background:white;padding:18px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.07)}
+    .field{display:block;margin-bottom:10px}
+    .field input,.field textarea{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc}
+    .btn{background:var(--deep-olive);color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+    footer{background:var(--deep-olive);color:white;text-align:center;padding:18px;margin-top:24px}
+    .socials a{margin-right:8px;color:var(--deep-olive);text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="shop.html">Shop</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main class="container">
+    <h1 style="font-family:'Playfair Display',serif;color:var(--terracotta)">Contact</h1>
+
+    <div class="card">
+      <p>For custom orders, collaborations, wholesale inquiries, or general questions, email me directly at <a href="mailto:thehandsthatmademe@gmail.com">thehandsthatmademe@gmail.com</a> or use the form below.</p>
+
+      <form id="contactForm" style="margin-top:12px">
+        <label class="field">Name<input name="name" required></label>
+        <label class="field">Email<input name="email" type="email" required></label>
+        <label class="field">Message<textarea name="message" rows="4" required></textarea></label>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+
+      <p style="margin-top:14px;font-size:0.95rem">Socials:
+        <!-- EDIT POINT: Replace # with your social links -->
+        <a href="#" class="socials">Facebook</a>
+        <a href="#" class="socials">Instagram</a>
+        <a href="#" class="socials">TikTok</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year-contact"></span> The Hands That Made Me</p>
+  </footer>
+
+  <script>
+    // Simple contact form UX (no server) — will show a friendly message and clear form.
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thanks — your message has been recorded locally. When you connect this form to an email or backend, the message will be sent. For now please also email: thehandsthatmademe@gmail.com');
+      this.reset();
+    });
+    document.getElementById('year-contact').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>

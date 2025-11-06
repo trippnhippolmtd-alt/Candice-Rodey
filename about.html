@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — The Hands That Made Me</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#efe9dd;--beige:#d8c4aa;--terracotta:#8f4b36;--deep-olive:#48513f;--text:#322b27}
+    body{margin:0;background:var(--cream);color:var(--text);font-family:Montserrat,Arial}
+    .nav{background:var(--terracotta);padding:12px 20px;display:flex;justify-content:center;gap:18px;position:sticky;top:0;z-index:10}
+    .nav a{color:white;text-decoration:none;font-weight:600}
+    .hero{background:var(--deep-olive);color:white;padding:60px 20px;text-align:center}
+    .hero h2{font-family:'Playfair Display',serif;margin:0;font-size:2rem}
+    .container{max-width:900px;margin:36px auto;padding:0 18px}
+    .story p{font-size:1.05rem;margin-bottom:14px}
+    footer{background:var(--deep-olive);color:white;text-align:center;padding:20px;margin-top:40px}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="shop.html">Shop</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <header class="hero">
+    <h2>About The Hands That Made Me</h2>
+    <p>Upcycled. Handcrafted. One of a kind — made with heart, inspired by the earth.</p>
+  </header>
+
+  <main class="container story">
+    <p>
+      Hello — I’m a middle-aged maker who believes in the gentle power of renewal.
+      I transform loved materials into thoughtful, wearable, and useful objects that bring joy. Each item is crafted by hand, lovingly upcycled, and intentionally imperfect — because life is imperfect, and that’s beautiful.
+    </p>
+
+    <p>
+      I accept custom requests and take time to craft pieces that tell a story.
+      If you have a special fabric, memory, or idea you’d like remade, I would be honored to work with you.
+    </p>
+
+    <h3 style="font-family:'Playfair Display',serif;color:var(--terracotta)">Our Values</h3>
+    <ul>
+      <li>Sustainability — giving materials new life.</li>
+      <li>Care — careful handcraftsmanship in every stitch.</li>
+      <li>Joy — design for everyday happiness.</li>
+    </ul>
+
+    <p><a href="contact.html" class="btn" style="display:inline-block;margin-top:12px;padding:10px 16px;background:var(--deep-olive);color:white;border-radius:8px;text-decoration:none">Contact for Custom Orders</a></p>
+  </main>
+
+  <footer>
+    <p>Contact: <a href="mailto:thehandsthatmademe@gmail.com" style="color:white;text-decoration:underline">thehandsthatmademe@gmail.com</a></p>
+    <p class="socials">
+      <a href="#" style="color:white">Facebook</a> |
+      <a href="#" style="color:white">Instagram</a> |
+      <a href="#" style="color:white">TikTok</a>
+    </p>
+    <p>&copy; <span id="year-about"></span> The Hands That Made Me</p>
+  </footer>
+
+  <script>document.getElementById('year-about').textContent = new Date().getFullYear();</script>
+</body>
+</html>

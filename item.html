@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Handmade Tote — The Hands That Made Me</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#efe9dd;--beige:#cdb89f;--terracotta:#8f4b36;--deep-olive:#394734;--text:#2f261f}
+    body{margin:0;font-family:Montserrat,Arial;background:var(--cream);color:var(--text)}
+    .nav{background:var(--terracotta);padding:12px 20px;display:flex;justify-content:center;gap:18px;position:sticky;top:0}
+    .nav a{color:white;text-decoration:none;font-weight:600}
+    .container{max-width:1000px;margin:36px auto;padding:20px}
+    .product{display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:start}
+    .product img{width:100%;border-radius:10px;object-fit:cover}
+    .panel{background:white;padding:18px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+    .price{font-weight:700;color:var(--terracotta);font-size:1.25rem;margin:8px 0}
+    .btn{background:var(--deep-olive);color:white;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+    footer{background:var(--deep-olive);color:white;text-align:center;padding:18px;margin-top:36px}
+    @media(max-width:900px){.product{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="shop.html">Shop</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main class="container">
+    <div class="product">
+      <div>
+        <!-- EDIT POINT: Replace this src with your product image -->
+        <img src="" alt="Handmade Tote — image placeholder" style="height:520px;background:#eee">
+        <!-- Optional: Add additional thumbnails below -->
+      </div>
+
+      <aside class="panel">
+        <h1 style="font-family:'Playfair Display',serif">Handmade Tote</h1>
+        <p style="margin:6px 0 12px">Upcycled textiles — roomy & durable. Each bag is unique.</p>
+        <div class="price">$45.00</div>
+        <p><strong>Details:</strong></p>
+        <ul>
+          <li>Materials: upcycled cotton, reinforced seams</li>
+          <li>Dimensions: ~15" x 13"</li>
+          <li>Care: spot clean, air dry</li>
+        </ul>
+
+        <!-- ===== SALES FLOW (SIMULATED) ===== -->
+        <!-- This simple flow collects buyer info and then redirects to thankyou.html.
+             Replace this with a real payment gateway (Stripe/PayPal/etc.) when ready. -->
+        <div style="margin-top:14px">
+          <button class="btn" id="buyBtn">Buy Now</button>
+          <a href="shop.html" style="display:inline-block;margin-left:10px;text-decoration:none;padding:10px 12px;border-radius:8px;border:2px solid var(--deep-olive);color:var(--deep-olive)">Back to Shop</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Simple modal form for collecting order information (no payment) -->
+  <div id="checkoutModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);align-items:center;justify-content:center">
+    <form id="checkoutForm" style="background:white;padding:18px;border-radius:10px;max-width:420px;width:90%;box-shadow:0 10px 30px rgba(0,0,0,.25)">
+      <h3 style="margin-top:0">Order — Handmade Tote</h3>
+      <p style="margin:6px 0 12px">This is a simulated checkout. When ready, replace this with your chosen payment gateway.</p>
+      <label style="display:block;margin-bottom:8px">Name<input name="name" required style="width:100%;padding:8px;margin-top:6px"></label>
+      <label style="display:block;margin-bottom:8px">Email<input name="email" type="email" required style="width:100%;padding:8px;margin-top:6px"></label>
+      <label style="display:block;margin-bottom:8px">Shipping Address<textarea name="address" rows="3" required style="width:100%;padding:8px;margin-top:6px"></textarea></label>
+      <div style="text-align:right;margin-top:10px">
+        <button type="button" id="cancelBtn" style="margin-right:8px;padding:8px 12px;border-radius:6px;border:1px solid #aaa;background:#fff">Cancel</button>
+        <button type="submit" class="btn">Place Order</button>
+      </div>
+    </form>
+  </div>
+
+  <footer>
+    <p>Contact: <a href="mailto:thehandsthatmademe@gmail.com" style="color:white">thehandsthatmademe@gmail.com</a></p>
+    <p>&copy; <span id="year-item"></span> The Hands That Made Me</p>
+  </footer>
+
+  <script>
+    document.getElementById('buyBtn').addEventListener('click',()=>document.getElementById('checkoutModal').style.display='flex');
+    document.getElementById('cancelBtn').addEventListener('click',()=>document.getElementById('checkoutModal').style.display='none');
+    document.getElementById('checkoutForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      // Simulated order processing:
+      // TODO: Replace with real payment capture & server-side order storage
+      const name = this.name.value || 'Customer';
+      // Could add client-side validation, then post to your backend or payment provider
+      // For now redirect to thank you page with a tiny delay to mimic processing
+      this.querySelector('button[type="submit"]').textContent='Processing...';
+      setTimeout(()=>{ window.location.href = 'thankyou.html'; }, 900);
+    });
+    document.getElementById('year-item').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
